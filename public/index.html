@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Film Mailer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="card-header">
+          <h1>🎞️Cinephile FilmLab Mailer</h1>
+         
+        </div>
+
+        <form id="mailForm">
+          <!-- Email -->
+          <div class="form-group">
+            <label for="toEmail">📧 Địa chỉ Email nhận</label>
+            <input
+              type="email"
+              id="toEmail"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+
+          <!-- Mã hóa đơn -->
+          <div class="form-group">
+            <label for="invoiceCode">🧾 Mã hóa đơn</label>
+            <input
+              type="text"
+              id="invoiceCode"
+              placeholder="VD: HD-2024-001"
+              required
+            />
+          </div>
+
+          <!-- Google Drive Section -->
+          <div class="form-group">
+            <label>📁 File Google Drive đính kèm</label>
+            <div class="drive-section">
+              <div class="drive-search-bar">
+                <input
+                  type="text"
+                  id="driveSearch"
+                  placeholder="Nhập tên file để tìm kiếm..."
+                />
+                <button type="button" id="driveSearchBtn" class="btn-search">
+                  🔍 Tìm
+                </button>
+              </div>
+              <div id="driveResults" class="drive-results hidden"></div>
+              <!-- Button ẩn hiển thị file đã chọn -->
+              <div id="selectedDrive" class="selected-drive hidden">
+                <span>📎 File đã chọn:</span>
+                <a id="driveLink" href="#" target="_blank" class="drive-btn">
+                  <span id="driveName">--</span>
+                  <span class="drive-btn-icon">↗</span>
+                </a>
+                <button type="button" id="clearDrive" class="btn-clear">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng Note -->
+          <div class="form-group">
+            <label>📝 Thông tin cuộn film</label>
+            <div class="table-wrapper">
+              <table id="filmTable">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Mã số cuộn film</th>
+                    <th>Số tấm ảnh</th>
+                    <th>Ghi chú (lỗi)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="filmTableBody">
+                  <!-- Rows được thêm bằng JS -->
+                </tbody>
+              </table>
+            </div>
+            <button type="button" id="addRowBtn" class="btn-add-row">
+              ＋ Thêm hàng
+            </button>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-submit" id="submitBtn">
+            ✉️ Gửi Mail
+          </button>
+        </form>
+
+        <!-- Toast thông báo -->
+        <div id="toast" class="toast hidden"></div>
+        <footer class="footer">
+      <p class="footer-line1">💢✝✝✝✝✝Copyright 23-3-2026 by H11.💢✝✝✝✝✝</p>
+      <p class="footer-line2">✝✝✝✝✝Nhân Danh Cha và Con và Thánh Thần. Amen ✝✝✝✝✝</p>
+    </footer>
+
+      </div>
+    </div>
+   
+    
+    <script src="app.js"></script>
+  </body>
+</html>
